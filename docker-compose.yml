@@ -1,0 +1,11 @@
+services:
+  codecrew:
+    build: .
+    image: codecrew:latest
+    container_name: codecrew
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+      - ./workspace:/app/workspace
+    command: run

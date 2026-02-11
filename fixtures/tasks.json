@@ -1,0 +1,56 @@
+[
+  {
+    "id": "1042",
+    "number": 1042,
+    "title": "Date parser drops timezone on naive ISO strings",
+    "body": "Calling `parse_event_date('2026-02-11T09:00:00')` returns a `datetime` without tzinfo, which then crashes the scheduler when compared against UTC-aware timestamps elsewhere. Should default to UTC when the input is naive, and emit a debug log.",
+    "labels": ["bug", "good-first-issue"],
+    "author": "ana.reyes",
+    "url": "https://example.com/issues/1042"
+  },
+  {
+    "id": "1043",
+    "number": 1043,
+    "title": "Add --format=json flag to `events list`",
+    "body": "Scripting around the CLI is painful because the default tabular output is hard to parse. Add a `--format json` flag that emits a JSON array of events. Keep the tabular output as default.",
+    "labels": ["feature", "cli"],
+    "author": "luis.h",
+    "url": "https://example.com/issues/1043"
+  },
+  {
+    "id": "1044",
+    "number": 1044,
+    "title": "Refactor: split `EventStore` into reader/writer classes",
+    "body": "EventStore has grown to 600 lines and mixes read paths (used widely) with write paths (used only by the ingestion worker). Split it so read-only consumers aren't dragged into write-side imports.",
+    "labels": ["refactor"],
+    "author": "maria.o",
+    "url": "https://example.com/issues/1044"
+  },
+  {
+    "id": "1045",
+    "number": 1045,
+    "title": "Doc broken link to old auth guide",
+    "body": "`docs/intro.md` still links to `docs/auth-v1.md` which was deleted last quarter. Update to `docs/auth.md` and add a redirect note.",
+    "labels": ["docs"],
+    "author": "ana.reyes",
+    "url": "https://example.com/issues/1045"
+  },
+  {
+    "id": "1046",
+    "number": 1046,
+    "title": "[dependabot] Bump cryptography from 42.0.5 to 42.0.7",
+    "body": "Automated dependency update. CVE fix for OpenSSL bindings.",
+    "labels": ["dependencies", "automated"],
+    "author": "dependabot[bot]",
+    "url": "https://example.com/issues/1046"
+  },
+  {
+    "id": "1047",
+    "number": 1047,
+    "title": "Please add support for IBM/360 mainframe",
+    "body": "Would be cool if this ran on my mainframe at the office.",
+    "labels": [],
+    "author": "vintage.fan",
+    "url": "https://example.com/issues/1047"
+  }
+]

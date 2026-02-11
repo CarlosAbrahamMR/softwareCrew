@@ -1,0 +1,65 @@
+[project]
+name = "codecrew"
+version = "0.3.0"
+description = "Personal AI coding assistant on CrewAI + LangGraph: triage, patch, review, and open controlled PRs for your own repos."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Carlos Abraham" }]
+license = { text = "MIT" }
+
+dependencies = [
+    "crewai==0.130.0",
+    "langgraph==1.0.10",
+    "langchain-openai==1.0.3",
+    "openai>=1.40.0",
+    "PyGithub>=2.4",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.5",
+    "typer>=0.12",
+    "rich>=13.7",
+    "numpy>=1.26",
+    "python-dotenv==1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "pre-commit>=4.0",
+]
+
+[project.scripts]
+codecrew = "src.cli:app"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = [
+    "ignore::pytest.PytestCollectionWarning",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = [".venv", "data", "fixtures", "workspace"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N", "SIM", "RUF"]
+ignore = [
+    "E501",  # line length handled by formatter
+    "B008",  # function call in defaults — needed for typer.Option
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B"]
+
+[tool.mypy]
+python_version = "3.10"
+files = ["src"]
+ignore_missing_imports = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+no_implicit_optional = true
+check_untyped_defs = true
